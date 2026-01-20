@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Mirral</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        overflow: hidden;
+        background: linear-gradient(135deg, #fffafa, #ffeef3, #fff);
+        font-family: 'Quicksand', sans-serif;
+    }
+
+    /* Soft glow overlay */
+    body::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at center, rgba(255,192,203,0.15), transparent 60%);
+        pointer-events: none;
+    }
+
+    /* Title */
+    .title {
+        position: absolute;
+        top: 30px;
+        width: 100%;
+        text-align: center;
+        font-family: 'Pacifico', cursive;
+        font-size: 3rem;
+        color: #ff6f91;
+        opacity: 0;
+        animation: fadeGlow 3s ease forwards;
+    }
+
+    @keyframes fadeGlow {
+        to {
+            opacity: 1;
+            text-shadow: 0 0 15px rgba(255,105,180,0.6);
+        }
+    }
+
+    /* Balloons */
+    .balloon {
+        position: absolute;
+        bottom: -150px;
+        width: 90px;
+        height: 120px;
+        border-radius: 50%;
+        animation: floatUpDown 6s ease-in-out infinite,
+                   sway 5s ease-in-out infinite alternate;
+        opacity: 0.9;
+    }
+
+    .balloon::after {
+        content: "";
+        position: absolute;
+        bottom: -25px;
+        left: 50%;
+        width: 2px;
+        height: 30px;
+        background: #ccc;
+    }
+
+    @keyframes floatUpDown {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-40px); }
+    }
+
+    @keyframes sway {
+        0% { transform: translateX(-20px); }
+        100% { transform: translateX(20px); }
+    }
+
+    /* Message */
+    .message {
+        position: absolute;
+        bottom: 40px;
+        width: 100%;
+        text-align: center;
+        font-size: 1.2rem;
+        color: #555;
+        opacity: 0;
+        animation: slideUp 3s ease forwards;
+        animation-delay: 1.5s;
+        padding: 0 20px;
+    }
+
+    @keyframes slideUp {
+        from {
+            transform: translateY(40px);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    /* Hearts */
+    .heart {
+        position: absolute;
+        font-size: 16px;
+        color: #ff9aa2;
+        animation: heartFloat 8s linear infinite;
+        opacity: 0.7;
+    }
+
+    @keyframes heartFloat {
+        from {
+            transform: translateY(100vh);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(-20vh);
+            opacity: 1;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .title {
+            font-size: 2.3rem;
+        }
+        .balloon {
+            width: 65px;
+            height: 90px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="title">Happy Birthday Mirral 💖🎉</div>
+
+<div class="message">
+    Wishing you a day filled with smiles, love, and magic ✨<br>
+    You make my world brighter just by being in it 💕<br>
+    Happy Birthday, my beautiful Mirral 🎂
+</div>
+
+<script>
+    // Balloon colors
+    const colors = ["#ffb6c1", "#ffc0cb", "#ff9aa2", "#f8a5c2"];
+
+    for (let i = 0; i < 10; i++) {
+        const balloon = document.createElement("div");
+        balloon.className = "balloon";
+        balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+        balloon.style.left = Math.random() * 100 + "vw";
+        balloon.style.animationDelay = Math.random() * 3 + "s";
+        document.body.appendChild(balloon);
+    }
+
+    // Floating hearts
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 6 + Math.random() * 4 + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 10000);
+    }, 800);
+</script>
+
+</body>
+</html>
